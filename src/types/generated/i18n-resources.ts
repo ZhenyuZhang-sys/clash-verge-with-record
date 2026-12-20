@@ -198,9 +198,15 @@ export interface TranslationResources {
             memoryUsage: string
             uploadSpeed: string
           }
+          nextReset: string
           patterns: {
             minutes: string
           }
+          proxyCycle: string
+          proxyHint: string
+          remaining: string
+          resetDay: string
+          total: string
           unknownTime: string
         }
       }

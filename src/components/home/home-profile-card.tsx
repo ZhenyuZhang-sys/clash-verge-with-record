@@ -192,6 +192,17 @@ const ProfileDetails = ({
                   {parseTraffic(usedTraffic)} /{' '}
                   {parseTraffic(current.extra.total)}
                 </Box>
+                {current.extra.total > 0 && (
+                  <Box
+                    component="span"
+                    sx={{ display: 'block', fontWeight: 'medium' }}
+                  >
+                    {t('home.components.traffic.remaining')}{' '}
+                    {parseTraffic(
+                      Math.max(0, current.extra.total - usedTraffic),
+                    ).join(' ')}
+                  </Box>
+                )}
               </Typography>
             </Stack>
 

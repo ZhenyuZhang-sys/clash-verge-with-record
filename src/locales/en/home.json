@@ -120,6 +120,12 @@
       "title": "Website Tests"
     },
     "traffic": {
+      "proxyCycle": "Proxy traffic this cycle",
+      "resetDay": "Monthly reset day",
+      "nextReset": "Next reset {{date}}",
+      "proxyHint": "Estimates proxy usage on this device while enabled and the interface is running. Excludes direct traffic and may miss short connections. Only totals are saved locally. Changing the day keeps current usage. Shorter months reset on the last day.",
+      "total": "Total",
+      "remaining": "Remaining",
       "metrics": {
         "uploadSpeed": "Upload Speed",
         "downloadSpeed": "Download Speed",

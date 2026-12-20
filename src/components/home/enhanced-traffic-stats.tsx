@@ -4,6 +4,7 @@ import {
   CloudDownloadRounded,
   CloudUploadRounded,
   ErrorOutlineRounded,
+  InfoOutlined,
   LinkRounded,
   MemoryRounded,
 } from '@mui/icons-material'
@@ -11,9 +12,13 @@ import {
   Alert,
   Box,
   Button,
+  FormControlLabel,
   Grid,
   PaletteColor,
   Paper,
+  Select,
+  Switch,
+  Tooltip,
   Typography,
   alpha,
   useTheme,
@@ -24,6 +29,10 @@ import { useTranslation } from 'react-i18next'
 
 import { useConnectionSummaryData } from '@/hooks/use-connection-data'
 import { useMemoryData } from '@/hooks/use-memory-data'
+import {
+  useProxyTraffic,
+  useProxyTrafficEnabled,
+} from '@/hooks/use-proxy-traffic'
 import { useTrafficData } from '@/hooks/use-traffic-data'
 import { useVerge } from '@/hooks/use-verge'
 import { useVisibility } from '@/hooks/use-visibility'
@@ -184,6 +193,110 @@ const TrafficFallback = ({ error, resetErrorBoundary }: FallbackProps) => {
   )
 }
 
+const ProxyTrafficStats = () => {
+  const { t } = useTranslation()
+  const [enabled, setEnabled] = useProxyTrafficEnabled()
+  const { upload, download, resetDay, nextReset, setResetDay } =
+    useProxyTraffic()
+
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 1,
+        mt: 1.5,
+      }}
+    >
+      <FormControlLabel
+        sx={{ mr: 0 }}
+        control={
+          <Switch
+            size="small"
+            checked={enabled}
+            onChange={(_, checked) => setEnabled(checked)}
+          />
+        }
+        label={
+          <Typography variant="body2">
+            {t('home.components.traffic.proxyCycle')}
+          </Typography>
+        }
+      />
+      <Tooltip title={t('home.components.traffic.proxyHint')}>
+        <InfoOutlined
+          tabIndex={0}
+          sx={{ fontSize: 16, color: 'text.secondary' }}
+        />
+      </Tooltip>
+      {enabled && (
+        <Box
+          sx={{
+            ml: 'auto',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 2,
+            flexWrap: 'wrap',
+            fontVariantNumeric: 'tabular-nums',
+          }}
+        >
+          <Typography variant="body2" sx={{ color: 'secondary.main' }}>
+            {t('shared.labels.uploaded')} {parseTraffic(upload).join(' ')}
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'primary.main' }}>
+            {t('shared.labels.downloaded')} {parseTraffic(download).join(' ')}
+          </Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            {t('home.components.traffic.total')} ≈{' '}
+            {parseTraffic(upload + download).join(' ')}
+          </Typography>
+        </Box>
+      )}
+      {enabled && (
+        <Box
+          sx={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            flexWrap: 'wrap',
+          }}
+        >
+          <Typography
+            component="label"
+            htmlFor="proxy-reset-day"
+            variant="body2"
+          >
+            {t('home.components.traffic.resetDay')}
+          </Typography>
+          <Select
+            native
+            id="proxy-reset-day"
+            size="small"
+            value={resetDay}
+            onChange={(event) => setResetDay(Number(event.target.value))}
+            sx={{ '& select': { py: 0.5, fontSize: 14 } }}
+          >
+            {Array.from({ length: 31 }, (_, index) => (
+              <option key={index + 1} value={index + 1}>
+                {index + 1}
+              </option>
+            ))}
+          </Select>
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ ml: 'auto' }}
+          >
+            {t('home.components.traffic.nextReset', { date: nextReset })}
+          </Typography>
+        </Box>
+      )}
+    </Box>
+  )
+}
+
 export const EnhancedTrafficStats = () => {
   const { t } = useTranslation()
   const theme = useTheme()
@@ -331,6 +444,7 @@ export const EnhancedTrafficStats = () => {
           </Grid>
         ))}
       </Grid>
+      <ProxyTrafficStats />
     </ErrorBoundary>
   )
 }

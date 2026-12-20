@@ -120,6 +120,12 @@
       "title": "Website-Tests"
     },
     "traffic": {
+      "proxyCycle": "Proxy-Daten im Zeitraum",
+      "resetDay": "Monatlicher Stichtag",
+      "nextReset": "Nächster Neustart der Zählung am {{date}}",
+      "proxyHint": "Schätzung bei aktivierter Option und laufender Oberfläche. Direktverbindungen zählen nicht, kurze Verbindungen können fehlen. Nur Summen werden lokal gespeichert. Eine Änderung behält den Verbrauch bei. Fehlt der Tag, gilt der Monatsletzte.",
+      "total": "Gesamt",
+      "remaining": "Verbleibend",
       "metrics": {
         "uploadSpeed": "Upload-Geschwindigkeit",
         "downloadSpeed": "Download-Geschwindigkeit",

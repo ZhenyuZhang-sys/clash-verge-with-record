@@ -120,6 +120,12 @@
       "title": "Kiểm tra website"
     },
     "traffic": {
+      "proxyCycle": "Lưu lượng proxy kỳ này",
+      "resetDay": "Ngày đặt lại hằng tháng",
+      "nextReset": "Lần đặt lại tiếp theo {{date}}",
+      "proxyHint": "Ước tính lưu lượng qua proxy khi bật tùy chọn và giao diện đang chạy. Bỏ qua kết nối trực tiếp và có thể bỏ sót kết nối ngắn. Chỉ lưu tổng số trên máy. Đổi ngày vẫn giữ số liệu hiện tại. Nếu tháng không có ngày đã chọn, sẽ đặt lại vào ngày cuối tháng.",
+      "total": "Tổng",
+      "remaining": "Còn lại",
       "metrics": {
         "uploadSpeed": "Tốc độ tải lên",
         "downloadSpeed": "Tốc độ tải về",

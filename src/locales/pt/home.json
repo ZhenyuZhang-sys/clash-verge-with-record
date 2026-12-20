@@ -120,6 +120,12 @@
       "title": "Testes de sites"
     },
     "traffic": {
+      "proxyCycle": "Tráfego proxy do ciclo",
+      "resetDay": "Dia de reinício mensal",
+      "nextReset": "Próximo reinício {{date}}",
+      "proxyHint": "Estima o uso do proxy com a opção ativa e a interface em execução. Exclui conexões diretas e pode perder as curtas. Apenas os totais são salvos localmente. Alterar o dia mantém o uso atual. Se o dia não existir, o uso será zerado no último dia do mês.",
+      "total": "Total",
+      "remaining": "Restante",
       "metrics": {
         "uploadSpeed": "Velocidade de upload",
         "downloadSpeed": "Velocidade de download",

@@ -120,6 +120,12 @@
       "title": "Website Tests"
     },
     "traffic": {
+      "proxyCycle": "Trafik proksi periode ini",
+      "resetDay": "Tanggal reset bulanan",
+      "nextReset": "Reset berikutnya {{date}}",
+      "proxyHint": "Memperkirakan pemakaian proksi saat opsi aktif dan antarmuka berjalan. Koneksi langsung tidak dihitung, koneksi singkat bisa terlewat. Hanya total yang disimpan secara lokal. Mengubah tanggal mempertahankan pemakaian saat ini. Jika tanggal tidak ada, reset dilakukan pada akhir bulan.",
+      "total": "Total",
+      "remaining": "Sisa",
       "metrics": {
         "uploadSpeed": "Kecepatan Unggah",
         "downloadSpeed": "Kecepatan Unduh",

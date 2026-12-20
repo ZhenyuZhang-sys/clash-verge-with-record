@@ -120,6 +120,12 @@
       "title": "網站測試"
     },
     "traffic": {
+      "proxyCycle": "本期代理流量",
+      "resetDay": "每月重設日",
+      "nextReset": "下次重設 {{date}}",
+      "proxyHint": "僅在介面執行且開關開啟時估算本機代理用量，不含直連，短連線可能漏計。本機僅儲存總計。變更重設日會保留目前用量，當月沒有該日期時在月底重設。",
+      "total": "合計",
+      "remaining": "剩餘",
       "metrics": {
         "uploadSpeed": "上傳速度",
         "downloadSpeed": "下載速度",

@@ -7,6 +7,7 @@ const CONNECTION_RECONNECT_DELAY_MS = 1_000
 
 type ConnectionMetadata = IConnectionsItem['metadata']
 type ConnectionListener = () => void
+type FrameListener = (frame: Readonly<ConnectionFrame>) => void
 
 const metadataValue = (value?: string) => value || ''
 
@@ -44,6 +45,7 @@ let lastFlushAt = 0
 
 const connectionListeners = new Set<ConnectionListener>()
 const summaryListeners = new Set<ConnectionListener>()
+const frameListeners = new Set<FrameListener>()
 
 const notifyConnectionListeners = () => {
   connectionListeners.forEach((listener) => listener())
@@ -279,14 +281,12 @@ interface SocketSupervisor {
 }
 
 const createSocketSupervisor = <Frame extends object>(options: {
-  listeners: Set<ConnectionListener>
+  hasSubscribers: () => boolean
   connectSocket: () => Promise<MihomoWebSocket<Frame>>
   onData: (data: Readonly<Frame>) => void
   closeLogLabel: string
-  onIdle?: () => void
 }): SocketSupervisor => {
-  const { listeners, connectSocket, onData, closeLogLabel, onIdle } = options
-  const hasSubscribers = () => listeners.size > 0
+  const { hasSubscribers, connectSocket, onData, closeLogLabel } = options
   let socket: MihomoWebSocket | null = null
   let connecting = false
   let reconnectTimer: ReturnType<typeof setTimeout> | null = null
@@ -360,7 +360,6 @@ const createSocketSupervisor = <Frame extends object>(options: {
     stopIfIdle: () => {
       if (hasSubscribers()) return
 
-      onIdle?.()
       clearReconnectTimer()
       void closeSocket()
     },
@@ -375,15 +374,17 @@ const handleSummary = (payload: ConnectionSummaryPayload) => {
 }
 
 const connectionSupervisor = createSocketSupervisor({
-  listeners: connectionListeners,
+  hasSubscribers: () => frameListeners.size > 0,
   connectSocket: () => MihomoWebSocket.connect_connections(),
-  onData: enqueueConnectionMessage,
+  onData: (frame) => {
+    handleSummary({ count: frame.connections?.length ?? 0 })
+    frameListeners.forEach((listener) => listener(frame))
+  },
   closeLogLabel: 'connection',
-  onIdle: clearPendingMessage,
 })
 
 const summarySupervisor = createSocketSupervisor({
-  listeners: summaryListeners,
+  hasSubscribers: () => summaryListeners.size > 0 && frameListeners.size === 0,
   connectSocket: () => MihomoWebSocket.connect_connections_count(),
   onData: handleSummary,
   closeLogLabel: 'connections count',
@@ -392,12 +393,29 @@ const summarySupervisor = createSocketSupervisor({
 const getConnectionSnapshot = () => connectionData
 const getConnectionSummarySnapshot = () => connectionSummary
 
-const subscribeConnectionData = (listener: ConnectionListener) => {
-  connectionListeners.add(listener)
+export const subscribeConnectionFrames = (listener: FrameListener) => {
+  frameListeners.add(listener)
+  summarySupervisor.stopIfIdle()
   connectionSupervisor.start()
   return () => {
-    connectionListeners.delete(listener)
+    frameListeners.delete(listener)
     connectionSupervisor.stopIfIdle()
+    summarySupervisor.start()
+  }
+}
+
+let unsubscribeTable: (() => void) | undefined
+
+const subscribeConnectionData = (listener: ConnectionListener) => {
+  connectionListeners.add(listener)
+  unsubscribeTable ??= subscribeConnectionFrames(enqueueConnectionMessage)
+  return () => {
+    connectionListeners.delete(listener)
+    if (connectionListeners.size === 0) {
+      clearPendingMessage()
+      unsubscribeTable?.()
+      unsubscribeTable = undefined
+    }
   }
 }
 

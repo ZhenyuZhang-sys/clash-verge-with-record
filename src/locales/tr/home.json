@@ -120,6 +120,12 @@
       "title": "Web Sitesi Testleri"
     },
     "traffic": {
+      "proxyCycle": "Bu dönemki proxy trafiği",
+      "resetDay": "Aylık sıfırlama günü",
+      "nextReset": "Sonraki sıfırlama {{date}}",
+      "proxyHint": "Seçenek açık ve arayüz çalışırken proxy kullanımını tahmin eder. Doğrudan bağlantılar sayılmaz, kısa bağlantılar atlanabilir. Yalnızca toplamlar yerel olarak kaydedilir. Gün değişirse mevcut kullanım korunur. Seçilen gün yoksa ayın son günü kullanılır.",
+      "total": "Toplam",
+      "remaining": "Kalan",
       "metrics": {
         "uploadSpeed": "Yükleme Hızı",
         "downloadSpeed": "İndirme Hızı",

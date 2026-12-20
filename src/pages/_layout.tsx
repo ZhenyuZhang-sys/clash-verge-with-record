@@ -14,6 +14,7 @@ import {
   WindowResizeHandles,
 } from '@/components/layout/window-controller'
 import { useI18n } from '@/hooks/use-i18n'
+import { ProxyTrafficMonitor } from '@/hooks/use-proxy-traffic'
 import { useVerge } from '@/hooks/use-verge'
 import { useWindowDecorations } from '@/hooks/use-window'
 import { useEventBus } from '@/services/bus'
@@ -152,6 +153,7 @@ const Layout = () => {
     <ThemeProvider theme={theme}>
       {/* 左侧底部窗口控制按钮 */}
       <NoticeManager position={verge?.notice_position} />
+      <ProxyTrafficMonitor />
       <ServiceMigrationDialog />
       <SysproxyPrivilegeDialog />
       <Paper
